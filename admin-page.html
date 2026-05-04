@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Newaura Matrix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+<header><a href="index.html"><h1>Admin Panel - Edit Products</h1></a></header>
+<main>
+<section class="section-admin">
+    <div id="admin-container">
+    <div class="add-card">
+      <div class="plus">+</div>
+    </div>
+    <form class="card">
+      <div class="img-wrap">
+        <img src="https://picsum.photos/175?3">
+        <input type="file">
+      </div>
+      <div>
+        <fieldset class="admin-fieldset">
+            <label>Name*</label>
+            <input value="Sneaker" type="text" name="productName">
+        </fieldset >
+        <fieldset class="admin-fieldset">
+            <label>Price*</label>
+            <input value="R499" type="tel" name="productPrice">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>Image Name*</label>
+            <input value="https://picsum.photos/182?3" type="text" name="productImage">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>About Product</label>
+            <textarea name="productInfo">Warm oversized hoodie for winter fits</textarea>
+        </fieldset>
+        
+      </div>
+      <div class="admin-action">
+        <button type="button">Save</button>
+        <i class="fa-solid fa-trash"></i>
+      </div>
+    </form>
+    <form class="card">
+      <div class="img-wrap">
+        <img src="https://picsum.photos/182?3">
+        <input type="file">
+      </div>
+      <div>
+        <fieldset class="admin-fieldset">
+            <label>Name*</label>
+            <input value="Sneaker" type="text" name="productName">
+        </fieldset >
+        <fieldset class="admin-fieldset">
+            <label>Price*</label>
+            <input value="R499" type="tel" name="productPrice">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>Image Name*</label>
+            <input value="https://picsum.photos/182?3" type="text" name="productImage">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>About Product</label>
+            <textarea name="productInfo">Warm oversized hoodie for winter fits</textarea>
+        </fieldset>
+        
+      </div>
+      <div class="admin-action">
+        <button type="button">Save</button>
+        <i class="fa-solid fa-trash"></i>
+      </div>
+    </form>
+    <form class="card">
+      <div class="img-wrap">
+        <img src="https://picsum.photos/189?3">
+        <input type="file">
+      </div>
+      <div>
+        <fieldset class="admin-fieldset">
+            <label>Name*</label>
+            <input value="Sneaker" type="text" name="productName">
+        </fieldset >
+        <fieldset class="admin-fieldset">
+            <label>Price*</label>
+            <input value="R499" type="tel" name="productPrice">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>Image Name*</label>
+            <input value="https://picsum.photos/182?3" type="text" name="productImage">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>About Product</label>
+            <textarea name="productInfo">Warm oversized hoodie for winter fits</textarea>
+        </fieldset>
+        
+      </div>
+      <div class="admin-action">
+        <button type="button">Save</button>
+        <i class="fa-solid fa-trash"></i>
+      </div>
+    </form>
+    <form class="card">
+      <div class="img-wrap">
+        <img src="https://picsum.photos/155?3">
+        <input type="file">
+      </div>
+      <div>
+        <fieldset class="admin-fieldset">
+            <label>Name*</label>
+            <input value="Sneaker" type="text" name="productName">
+        </fieldset >
+        <fieldset class="admin-fieldset">
+            <label>Price*</label>
+            <input value="R499" type="tel" name="productPrice">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>Image Name*</label>
+            <input value="https://picsum.photos/182?3" type="text" name="productImage">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>About Product</label>
+            <textarea name="productInfo">Warm oversized hoodie for winter fits</textarea>
+        </fieldset>
+        
+      </div>
+      <div class="admin-action">
+        <button type="button">Save</button>
+        <i class="fa-solid fa-trash"></i>
+      </div>
+    </form>
+    <form class="card">
+      <div class="img-wrap">
+        <img src="https://picsum.photos/122?3">
+        <input type="file">
+      </div>
+      <div>
+        <fieldset class="admin-fieldset">
+            <label>Name*</label>
+            <input value="Sneaker" type="text" name="productName">
+        </fieldset >
+        <fieldset class="admin-fieldset">
+            <label>Price*</label>
+            <input value="R499" type="tel" name="productPrice">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>Image Name*</label>
+            <input value="https://picsum.photos/182?3" type="text" name="productImage">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>About Product</label>
+            <textarea name="productInfo">Warm oversized hoodie for winter fits</textarea>
+        </fieldset>
+        
+      </div>
+      <div class="admin-action">
+        <button type="button">Save</button>
+        <i class="fa-solid fa-trash"></i>
+      </div>
+    </form>
+    </div>
+
+    <div class="actions">
+    <button class="save" onclick="saveData()">Save Changes</button>
+    <button class="download" onclick="downloadJSON()">Download JSON</button>
+    </div>
+
+</section>
+</main>
+<script>
+let productsData = [];
+
+// Load JSON
+fetch("products.json")
+  .then(res => res.json())
+  .then(data => {
+    productsData = data;
+    render();
+  });
+
+// Render admin editor
+function render() {
+  const container = document.getElementById("admin-container");
+  return `
+    <div class="card add-card" onclick="addNewProduct()">
+      <div class="plus">+</div>
+    </div>
+  `;
+  container.innerHTML = productsData.map((p, index) => `
+    <form class="card">
+      <div class="img-wrap">
+        <img src="${p["product-image"]}">
+        <input type="file">
+      </div>
+      <div>
+        <fieldset class="admin-fieldset">
+            <label>Name*</label>
+            <input onchange="update(${index}, 'product-name', this.value)" type="text" value="${p["product-name"]}" placeholder="Name">
+        </fieldset >
+        <fieldset class="admin-fieldset">
+            <label>Price*</label>
+            <input onchange="update(${index}, 'product-price', this.value)" value="${p["product-price"]}" placeholder="Price">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>Image Name*</label>
+            <input onchange="update(${index}, 'product-image', this.value)" value="${p["product-image"]}" placeholder="Image URL">
+        </fieldset>
+        <fieldset class="admin-fieldset">
+            <label>About Product</label>
+                 <textarea onchange="update(${index}, 'product-about', this.value)">${p["product-about"]}</textarea>
+        </fieldset>
+        
+      </div>
+      <div class="admin-action">
+        <button type="button">Save</button>
+        <i class="fa-solid fa-trash"></i>
+      </div>
+    </form>
+  `).join("");
+}
+
+// Update local data
+function update(index, key, value) {
+  productsData[index][key] = value;
+}
+
+// Save (just preview in console)
+function saveData() {
+  console.log("Updated JSON:", productsData);
+  alert("Changes saved in memory (use Download to export JSON)");
+}
+
+// Download updated JSON file
+function downloadJSON() {
+  const blob = new Blob([JSON.stringify(productsData, null, 2)], {
+    type: "application/json"
+  });
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "products.json";
+  link.click();
+}
+</script>
+
+</body>
+</html>

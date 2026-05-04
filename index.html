@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newaura Matrix</title>
+    <link rel="stylesheet" href="styles/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+<header>
+    <div class="container">
+        <a href="index.html" class="index">Newaura Matrix</a> 
+        <nav class="nav-action">
+            <form>
+                <input placeholder="search" class="header-searchbar">
+                <button type="button">clear</button>
+            </form>
+            <a href="admin-page.html"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+        </nav>
+    </div>
+</header>
+<main>
+    <section id="sectionHeroPage">
+        <img src='imgHero.jpg'>
+        <div class="heroContent">
+            <h2>Newaura Matrix</h2>
+            <div class="scroll-container">
+                <div class="img-container">
+                    <img src='images.jpeg'>
+                    <img src='images-1.jpg'>
+                    <img src='images-2.jpg'>
+                    <img src='images-3.jpg'>
+                    <img src='images-4.jpg'>
+                    <img src='images-1.jpg'>
+                    <img src='images-2.jpg'>
+                    <img src='images-3.jpg'>
+                </div>
+                
+            </div>
+            <button>Sign-Up</button>  
+        </div>
+    </section>
+<section id="sectionProducts">
+    <div class="productsContainer" id="product-container">
+        <div class='card'>
+            <img src='images.jpeg'>
+            <div class="product-info"><h2>Sneakers</h2><p id="discountPrice">-15%</p></div>
+            <p class="about-product">Lorem ipsum dolor s onsectetur adipisicing elit. Repellendus magni</p>
+            <div class="action-container">
+                <p class='price'>R499</p>
+                <button class='btnAddCart'
+                    hx-post='add-to-cart.php'
+                    hx-vals='{\"name\": \"{$p['name']}\"}'
+                    hx-target='#cart-count'
+                    hx-swap='innerHTML'>
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="images-2.jpg">
+
+            <div class="product-info">
+                <h2>Sneakers</h2>
+                <p id="discountPrice">-15%</p>
+            </div>
+
+            <p class="about-product">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus magni.
+            </p>
+
+            <div class="action-container">
+                <p class="price">R499</p>
+
+                <button
+                    class="btnAddCart"
+                    hx-post="add-to-cart.php"
+                    hx-vals='{"name":"Sneakers","price":"499"}'
+                    hx-target="#cart-count"
+                    hx-swap="innerHTML">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class='card'>
+            <img src='images-1.jpg' />
+            <h3>Sneakers</h3>
+            <p class='price'>R499</p>
+
+            <button class='btn'
+                hx-post='add-to-cart.php'
+                hx-vals='{\"name\": \"{$p['name']}\"}'
+                hx-target='#cart-count'
+                hx-swap='innerHTML'>
+                Add to Cart
+            </button>
+        </div>
+        <div class='card'>
+            <img src='https://picsum.photos/189?1'>
+            <h3>Sneakers</h3>
+            <p class='price'>R499</p>
+
+            <button class='btn'
+                hx-post='add-to-cart.php'
+                hx-vals='{\"name\": \"{$p['name']}\"}'
+                hx-target='#cart-count'
+                hx-swap='innerHTML'>
+                Add to Cart
+            </button>
+        </div>
+        <div class='card'>
+            <img src='https://picsum.photos/150?1'>
+            <h3>Sneakers</h3>
+            <p class='price'>R499</p>
+
+            <button class='btn'
+                hx-post='add-to-cart.php'
+                hx-vals='{\"name\": \"{$p['name']}\"}'
+                hx-target='#cart-count'
+                hx-swap='innerHTML'>
+                Add to Cart
+            </button>
+        </div>
+        
+    </div>
+</section>
+</main>
+<footer>
+    <div class="container">
+        <div class="topfooter">
+            <a href="index.html" class="index">Newaura Matrix</a> 
+            <div class="socials">
+                <i href="#" class="fab fa-facebook-f"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+        <hr/>
+        <div class="footlinks">
+            <div id="copyright">
+                <p>&copy 2026 Newaura Matrix</p>
+            </div>
+            <div id="T_C">
+                <a href="About.htl">About</a>
+                <a href="About.html #sectionAboutContact">Help</a>
+        
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    fetch("products.json")
+  .then(res => res.json())
+  .then(products => {
+    const container = document.getElementById("product-container");
+
+    container.innerHTML = products.map(p => `
+      <div class="card">
+        <img src="${p["product-image"]}">
+        <div class="product-info"><h2>${p["product-name"]}</h2></div>
+        <p class="about-product">${p["product-about"]}</p>
+        <div class="action-container"><p class="price">${p["product-price"]}</p>
+
+        <button class='btnAddCart' onclick="addToCart('${p["product-name"]}', '${p["product-price"]}')">
+          Add to Cart
+        </button></div>
+      </div>
+    `).join("");
+  });
+</script>
+</body>
+</html> 

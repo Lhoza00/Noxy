@@ -1,0 +1,38 @@
+[
+  {
+    "product-id": "p100",
+    "product-name": "Sneaker",
+    "product-about": "Lorem ipsum dolor sit amet, comfortable streetwear shoe",
+    "product-price": "R499",
+    "product-image": "https://picsum.photos/182?3"
+  },
+  {
+    "product-id": "p101",
+    "product-name": "Hoodie",
+    "product-about": "Warm oversized hoodie for winter fits",
+    "product-price": "R799",
+    "product-image": "https://picsum.photos/189?1"
+  },
+  
+  {
+    "product-id": "p102",
+    "product-name": "Sneaker",
+    "product-about": "Lorem ipsum dolor sit amet, comfortable streetwear shoe",
+    "product-price": "R499",
+    "product-image": "https://picsum.photos/180"
+  },
+  {
+    "product-id": "p103",
+    "product-name": "Hoodie",
+    "product-about": "Warm oversized hoodie for winter fits",
+    "product-price": "R799",
+    "product-image": "https://picsum.photos/100"
+  },
+  {
+    "product-id": "p104",
+    "product-name": "Cap",
+    "product-about": "Minimal street cap for everyday wear",
+    "product-price": "R199",
+    "product-image": "images-4.jpg"
+  }
+]

@@ -1,0 +1,106 @@
+SYSTEM PROMPT:
+
+Generate a complete, production-ready ZIP folder structure for a clothing e-commerce website using HTML, CSS, JavaScript, HTMX, and minimal PHP placeholders. The output must be structured, modular, and fully functional when extracted into a local server environment (e.g., XAMPP, Laragon).
+
+REQUIREMENTS:
+
+1. ROOT STRUCTURE:
+- /clothing-store/
+  - index.html
+  - shop.html
+  - product.html
+  - cart.html
+  - checkout.html
+  - about.html
+  - contact.html
+  - login.html
+  - adminnoxy.html
+  - /assets/
+    - /css/
+    - /js/
+    - /images/
+  - /components/
+    - header.html
+    - footer.html
+    - product-card.html
+  - /data/
+    - products.json
+  - /php/
+    - connect.php
+    - fetch_products.php
+    - add_to_cart.php
+    - checkout.php
+
+2. FRONTEND:
+- Clean modern clothing UI
+- Responsive design (mobile + desktop)
+- Hero section with featured products
+- Product grid with images, price, discount badge
+- Cart system using localStorage
+- Checkout form (name, email, address)
+- Use HTMX for:
+  - Loading products dynamically
+  - Updating cart without reload
+- Sticky header and footer
+- Smooth scroll and animations
+
+3. ADMIN PANEL (adminnoxy.html):
+- Password-protected (hardcoded password: admin123)
+- Simple login form (JS validation)
+- After login:
+  - Add product (name, price, image URL, description)
+  - Edit product
+  - Delete product
+- Store changes in products.json (simulate with JS/localStorage)
+- Minimal clean dashboard UI
+
+4. JAVASCRIPT:
+- Cart logic (add/remove/update)
+- Admin authentication
+- Dynamic product rendering
+- Form validation
+- Token simulation for checkout:
+  - Generate fake token (UUID-like string)
+  - Attach token to checkout request
+
+5. PHP (BASIC PLACEHOLDERS):
+- connect.php → dummy DB connection
+- fetch_products.php → returns JSON
+- add_to_cart.php → mock response
+- checkout.php → accepts POST + token
+
+6. SECURITY (BEGINNER LEVEL):
+- Use simple token system for checkout
+- Sanitize inputs in PHP
+- No real payment API required
+- Add comments suggesting:
+  - Use Stripe instead of PayPal
+  - Use HTTPS
+  - Store tokens server-side
+
+7. STYLING:
+- Dark/light neutral theme
+- Accent color for price (muted green)
+- Clean typography
+- Product hover effects
+- Button states
+
+8. HTMX USAGE:
+- hx-get for loading products
+- hx-post for cart actions
+- hx-target for partial updates
+
+9. README.md:
+- How to run locally
+- How to upload to GitHub
+- How to later deploy to AWS
+- Notes on replacing mock PHP with real backend
+- Payment integration suggestions (Stripe preferred)
+
+OUTPUT FORMAT:
+- Provide full folder tree
+- Provide all file contents
+- Ensure everything works without modification
+
+DO NOT EXPLAIN ANYTHING.
+OUTPUT ONLY CODE AND FILE STRUCTURE.
